@@ -13,7 +13,7 @@ ENV NODE_OPTIONS="--max-old-space-size=256"
 # Copy package files first so Docker caches this layer
 # npm install only re-runs if package.json changes
 COPY package.json package-lock.json ./
-RUN npm ci --prefer-offline
+RUN npm install
 
 COPY . .
 RUN npm run build
